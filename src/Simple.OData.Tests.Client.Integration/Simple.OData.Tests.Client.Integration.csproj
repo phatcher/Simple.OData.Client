@@ -19,6 +19,8 @@
 	
 	<ItemGroup>
 		<ProjectReference Include="..\Simple.OData.Client.V3.Adapter\Simple.OData.Client.V3.Adapter.csproj" />
-		<ProjectReference Include="..\Simple.OData.Client.V4.Adapter\Simple.OData.Client.V4.Adapter.csproj" />
+		<!-- -p:ODataVersion=8 tests the OData 8 adapter, which has no net48 target -->
+		<ProjectReference Include="..\Simple.OData.Client.V4.Adapter\Simple.OData.Client.V4.Adapter.csproj" Condition="'$(ODataVersion)' != '8' Or '$(TargetFramework)' == 'net48'" />
+		<ProjectReference Include="..\Simple.OData.Client.V4.Adapter.V8\Simple.OData.Client.V4.Adapter.V8.csproj" Condition="'$(ODataVersion)' == '8' And '$(TargetFramework)' != 'net48'" />
 	</ItemGroup>
 </Project>

@@ -182,7 +182,7 @@ public class MockingRequestExecutor
 
 	private async Task ValidateRequestAsync(HttpRequestMessage request)
 	{
-		using var stream = new FileStream(GenerateMockDataPath(), FileMode.Open);
+		using var stream = new FileStream(GenerateMockDataPath(), FileMode.Open, FileAccess.Read, FileShare.Read);
 		var ser = new DataContractJsonSerializer(typeof(SerializableHttpRequestMessage));
 		var savedRequest = ser.ReadObject(stream) as SerializableHttpRequestMessage;
 #if !BENCHMARKS
@@ -228,7 +228,7 @@ public class MockingRequestExecutor
 
 	private HttpResponseMessage GetResponseFromResponseMessage(HttpRequestMessage request)
 	{
-		using var stream = new FileStream(GenerateMockDataPath(), FileMode.Open);
+		using var stream = new FileStream(GenerateMockDataPath(), FileMode.Open, FileAccess.Read, FileShare.Read);
 		var ser = new DataContractJsonSerializer(typeof(SerializableHttpResponseMessage));
 		var savedResponse = ser.ReadObject(stream) as SerializableHttpResponseMessage;
 		var response = new HttpResponseMessage

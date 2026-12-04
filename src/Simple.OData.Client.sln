@@ -52,7 +52,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Shared", "Shared", "{4C62DF
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "Simple.OData.Tests.Shared.ActionProvider", "Simple.OData.Tests.Shared.ActionProvider\Simple.OData.Tests.Shared.ActionProvider.csproj", "{24BDBA9B-5BC4-4BC3-8F2D-9182795319E6}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Simple.OData.Client.V4.Adapter.V8", "Simple.OData.Client.V4.Adapter\Simple.OData.Client.V4.Adapter.V8.csproj", "{FF2D0D5C-534A-EEE4-C0AC-2E0D25E0EAD7}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Simple.OData.Client.V4.Adapter.V8", "Simple.OData.Client.V4.Adapter.V8\Simple.OData.Client.V4.Adapter.V8.csproj", "{FF2D0D5C-534A-EEE4-C0AC-2E0D25E0EAD7}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution

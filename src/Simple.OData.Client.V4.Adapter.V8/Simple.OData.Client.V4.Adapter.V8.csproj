@@ -1,6 +1,8 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
     <PropertyGroup>
         <TargetFrameworks>net8.0;net9.0;net10.0</TargetFrameworks>
+        <!-- Same assembly as the OData 7 adapter, which ODataAdapterFactory loads by name; reference one package or the other -->
+        <AssemblyName>Simple.OData.Client.V4.Adapter</AssemblyName>
         <DocumentationFile>$(DocumentationFile)\$(AssemblyName).xml</DocumentationFile>
         <RootNamespace>Simple.OData.Client.V4.Adapter</RootNamespace>
         <StrongNamePublicKey>$(StrongNamePublicKey)</StrongNamePublicKey>
@@ -17,13 +19,7 @@
         <PackageTags>$(PackageTags);v4;</PackageTags>
         <PackageReadmeFile>README.md</PackageReadmeFile>
     </PropertyGroup>
-    <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net8.0|AnyCPU'">
-      <DefineConstants>$(DefineConstants);ODATA_8</DefineConstants>
-    </PropertyGroup>
-    <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net9.0|AnyCPU'">
-      <DefineConstants>$(DefineConstants);ODATA_8</DefineConstants>
-    </PropertyGroup>
-    <PropertyGroup Condition="'$(Configuration)|$(TargetFramework)|$(Platform)'=='Debug|net10.0|AnyCPU'">
+    <PropertyGroup>
       <DefineConstants>$(DefineConstants);ODATA_8</DefineConstants>
     </PropertyGroup>
     <ItemGroup>
@@ -31,5 +27,12 @@
     </ItemGroup>
     <ItemGroup>
         <ProjectReference Include="..\Simple.OData.Client.Core\Simple.OData.Client.Core.csproj" />
+    </ItemGroup>
+    <!-- Sources are shared with the OData 7 adapter; this folder only keeps its own obj and bin -->
+    <ItemGroup>
+        <Compile Include="..\Simple.OData.Client.V4.Adapter\**\*.cs" Exclude="..\Simple.OData.Client.V4.Adapter\obj\**;..\Simple.OData.Client.V4.Adapter\bin\**" LinkBase="Adapter" />
+        <None Include="..\Simple.OData.Client.V4.Adapter\README.md" Link="README.md" Pack="true" PackagePath="">
+            <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+        </None>
     </ItemGroup>
 </Project>
