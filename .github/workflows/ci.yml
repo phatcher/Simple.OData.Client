@@ -36,14 +36,14 @@ jobs:
       run: dotnet restore "src/Simple.OData.Client.sln"
 
     - name: Build
-      run: dotnet build "src/Simple.OData.Client.sln" --no-restore --configuration Debug --verbosity minimal /p:Version="${{ vars.CI_VERSION_MAJORMINOR }}-CI-${{ steps.build_date.outputs.date }}"
+      run: dotnet build "src/Simple.OData.Client.sln" --no-restore --configuration Release --verbosity minimal /p:Version="${{ vars.CI_VERSION_MAJORMINOR }}-CI-${{ steps.build_date.outputs.date }}"
 
     - name: Test
-      run: dotnet test "src/Simple.OData.Client.sln" --no-build --configuration Debug --verbosity minimal
+      run: dotnet test "src/Simple.OData.Client.sln" --no-build --configuration Release --verbosity minimal
 
     # Rebuilds the tests against the OData 8 adapter; no packages, so only the build above is pushed
     - name: Test (OData 8)
-      run: dotnet test "src/Simple.OData.Client.sln" --configuration Debug --verbosity minimal -p:ODataVersion=8 -p:GeneratePackageOnBuild=false
+      run: dotnet test "src/Simple.OData.Client.sln" --configuration Release --verbosity minimal -p:ODataVersion=8 -p:GeneratePackageOnBuild=false
 
     # - name: Create NuGet Packages
     #   run: dotnet pack src/Simple.OData.Client.sln --no-build --output packages /p:Configuration=debug /p:Version="${{ vars.CI_VERSION_MAJORMINOR }}-CI-${{ steps.build_date.outputs.date }}"

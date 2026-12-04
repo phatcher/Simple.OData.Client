@@ -28,12 +28,12 @@ jobs:
       run: dotnet restore "src/Simple.OData.Client.sln"
 
     - name: Build
-      run: dotnet build "src/Simple.OData.Client.sln" --no-restore --configuration Debug --verbosity minimal
+      run: dotnet build "src/Simple.OData.Client.sln" --no-restore --configuration Release --verbosity minimal
 
     - name: Test
-      run: dotnet test "src/Simple.OData.Client.sln" --no-build --configuration Debug --verbosity minimal
+      run: dotnet test "src/Simple.OData.Client.sln" --no-build --configuration Release --verbosity minimal
 
     # Rebuilds the tests against the OData 8 adapter
     - name: Test (OData 8)
-      run: dotnet test "src/Simple.OData.Client.sln" --configuration Debug --verbosity minimal -p:ODataVersion=8 -p:GeneratePackageOnBuild=false
+      run: dotnet test "src/Simple.OData.Client.sln" --configuration Release --verbosity minimal -p:ODataVersion=8 -p:GeneratePackageOnBuild=false
 
